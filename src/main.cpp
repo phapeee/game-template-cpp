@@ -113,7 +113,7 @@ int main(int, char**)
   SDL_GL_SetAttribute(SDL_GL_STENCIL_SIZE, 8);
 
   SDL_Window* window = SDL_CreateWindow(
-    "Turing Game Template",
+    "Logic Foundry",
     SDL_WINDOWPOS_CENTERED,
     SDL_WINDOWPOS_CENTERED,
     1600,

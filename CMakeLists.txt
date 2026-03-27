@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.24)
 
-project(turing_game VERSION 0.1.0 LANGUAGES CXX)
+project(logic_foundry VERSION 0.1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -9,7 +9,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 option(TURING_GAME_ENABLE_WARNINGS "Enable stricter compiler warnings" ON)
 
-function(turing_game_apply_warnings target_name)
+function(logic_foundry_apply_warnings target_name)
   if (NOT TURING_GAME_ENABLE_WARNINGS)
     return()
   endif()
@@ -21,7 +21,7 @@ function(turing_game_apply_warnings target_name)
   endif()
 endfunction()
 
-function(turing_game_silence_third_party_warnings target_name)
+function(logic_foundry_silence_third_party_warnings target_name)
   if (MSVC)
     target_compile_options(${target_name} PRIVATE /W0)
   else()
@@ -64,28 +64,28 @@ target_link_libraries(imgui PUBLIC
 )
 
 target_compile_definitions(imgui PUBLIC IMGUI_DISABLE_OBSOLETE_FUNCTIONS)
-turing_game_silence_third_party_warnings(imgui)
+logic_foundry_silence_third_party_warnings(imgui)
 
-add_executable(turing_game
+add_executable(logic_foundry
   src/main.cpp
 )
 
-target_link_libraries(turing_game PRIVATE
+target_link_libraries(logic_foundry PRIVATE
   imgui
   OpenGL::GL
   SDL2::SDL2
 )
 
 if (TARGET SDL2::SDL2main)
-  target_link_libraries(turing_game PRIVATE SDL2::SDL2main)
+  target_link_libraries(logic_foundry PRIVATE SDL2::SDL2main)
 endif()
 
 if (UNIX AND NOT APPLE)
-  target_link_libraries(turing_game PRIVATE dl pthread)
+  target_link_libraries(logic_foundry PRIVATE dl pthread)
 endif()
 
-turing_game_apply_warnings(turing_game)
+logic_foundry_apply_warnings(logic_foundry)
 
-set_target_properties(turing_game PROPERTIES
+set_target_properties(logic_foundry PROPERTIES
   RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin
 )

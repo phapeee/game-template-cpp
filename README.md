@@ -1,4 +1,4 @@
-# Turing Game Template
+# Logic Foundry
 
 Minimal C++ game starter focused on low-overhead iteration:
 
@@ -45,7 +45,7 @@ The container expects a Linux host with X11 or XWayland available.
 5. Run the template:
 
    ```bash
-   USER_ID=$(id -u) GROUP_ID=$(id -g) docker compose run --rm dev ./build/bin/turing_game
+   USER_ID=$(id -u) GROUP_ID=$(id -g) docker compose run --rm dev ./build/bin/logic_foundry
    ```
 
 6. When you are done, restore X access controls if you changed them:
@@ -58,5 +58,4 @@ The container expects a Linux host with X11 or XWayland available.
 
 - The app opens a native window with a viewport placeholder, runtime controls, and frame metrics.
 - `Dear ImGui` is fetched at configure time through `FetchContent`, so the first configure step needs network access.
-- This default compose setup does not require `/dev/dri`, so it can still run with software OpenGL on hosts that do not expose GPU devices into Docker.
-- If your Linux host exposes `/dev/dri` and you want hardware acceleration in the container, add that device mapping back into `compose.yaml`.
+- The compose setup mounts `/dev/dri` to allow hardware-accelerated OpenGL on Linux hosts that expose it.
