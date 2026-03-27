@@ -1,0 +1,15 @@
+services:
+  dev:
+    build:
+      context: .
+    working_dir: /workspace
+    user: "${USER_ID:-1000}:${GROUP_ID:-1000}"
+    environment:
+      DISPLAY: ${DISPLAY:-:0}
+      HOME: /tmp/dev-home
+      SDL_VIDEODRIVER: x11
+    volumes:
+      - .:/workspace
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+    stdin_open: true
+    tty: true
